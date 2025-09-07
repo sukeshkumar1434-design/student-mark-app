@@ -1,0 +1,6 @@
+register_no,name,department,batch,semester,exam,subject_code,subject_name,max_marks,marks_obtained,credits
+12345678,Rahul R,CSE,2024,4,IAT-1,CS8451,Operating Systems,100,87,3
+12345678,Rahul R,CSE,2024,4,IAT-1,CS8491,Computer Architecture,100,74,3
+12345678,Rahul R,CSE,2024,4,EndSem,CS8451,Operating Systems,100,78,3
+87654321,Ananya S,ECE,2024,4,IAT-1,EC8451,Signals and Systems,100,69,3
+87654321,Ananya S,ECE,2024,4,EndSem,EC8451,Signals and Systems,100,81,3

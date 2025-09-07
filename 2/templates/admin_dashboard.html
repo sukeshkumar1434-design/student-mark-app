@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="m-0">Admin Dashboard</h4>
+  <div>
+    <a href="{{ url_for('admin_upload') }}" class="btn btn-primary me-2">Upload Marks</a>
+    <a href="{{ url_for('admin_add_student') }}" class="btn btn-outline-primary">Add Student</a>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card stat-card shadow-sm border-0 rounded-4">
+      <div class="card-body">
+        <div class="stat-value">{{ total_students }}</div>
+        <div class="stat-label">Students</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card shadow-sm border-0 rounded-4">
+      <div class="card-body">
+        <div class="stat-value">{{ total_subjects }}</div>
+        <div class="stat-label">Subjects</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card shadow-sm border-0 rounded-4">
+      <div class="card-body">
+        <div class="stat-value">{{ total_exams }}</div>
+        <div class="stat-label">Exams</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card shadow-sm border-0 rounded-4">
+      <div class="card-body">
+        <div class="stat-value">{{ total_results }}</div>
+        <div class="stat-label">Results</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card shadow-sm border-0 rounded-4 mt-4">
+  <div class="card-body">
+    <h5 class="mb-3">Recent Exams</h5>
+    {% if latest_exams %}
+      <ul class="list-group list-group-flush">
+        {% for e in latest_exams %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold">{{ e.name }}</div>
+            <div class="small text-muted">Semester {{ e.semester }} • Batch {{ e.batch }}</div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="text-muted">No exams yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0 rounded-4">
+      <div class="card-body p-4">
+        <h4 class="mb-3">Check Result</h4>
+        <form method="get" action="{{ url_for('result') }}">
+          <div class="mb-3">
+            <label class="form-label">Register Number</label>
+            <input type="text" name="reg" class="form-control form-control-lg" placeholder="Enter Register Number" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Exam (optional)</label>
+            <input type="text" name="exam" class="form-control" list="examList" placeholder="e.g., IAT-1, EndSem">
+            <datalist id="examList">
+              {% for e in exams %}
+                <option value="{{ e }}"></option>
+              {% endfor %}
+            </datalist>
+          </div>
+          <button class="btn btn-primary btn-lg w-100">View Result</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

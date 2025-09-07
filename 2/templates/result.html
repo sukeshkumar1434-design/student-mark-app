@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if exams_blocks|length == 0 %}
+  <div class="text-center text-muted">No results found{% if exam_filter %} for {{ exam_filter }}{% endif %}.</div>
+{% else %}
+  <div class="mb-4">
+    <h4 class="fw-semibold">{{ student.name }} <span class="text-muted">({{ student.register_no }})</span></h4>
+    <div class="text-muted">Dept: {{ student.department }} • Batch: {{ student.batch }}</div>
+  </div>
+  {% for block in exams_blocks %}
+  <div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-body p-0">
+      <div class="p-3 bg-primary text-white rounded-top-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="m-0">Exam: {{ block.exam }}</h5>
+            <div class="small">Semester {{ block.semester }} • Batch {{ block.batch }}</div>
+          </div>
+          <div class="text-end">
+            <div class="fw-semibold">Total: {{ block.total }}/{{ block.outof }}</div>
+            {% if block.gpa %}<div class="small">GPA: {{ block.gpa }}</div>{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="p-3">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th class="text-center">Max</th>
+                <th class="text-center">Marks</th>
+                <th class="text-center">Grade</th>
+                <th class="text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r, s in block.rows %}
+              <tr>
+                <td>{{ s.code }}</td>
+                <td>{{ s.name }}</td>
+                <td class="text-center">{{ r.max_marks|int if r.max_marks.is_integer() else r.max_marks }}</td>
+                <td class="text-center">{{ r.marks_obtained }}</td>
+                <td class="text-center"><span class="badge rounded-pill bg-secondary">{{ r.grade }}</span></td>
+                <td class="text-center">
+                  {% if r.status == 'Pass' %}
+                    <span class="badge rounded-pill bg-success">Pass</span>
+                  {% else %}
+                    <span class="badge rounded-pill bg-danger">Fail</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}
